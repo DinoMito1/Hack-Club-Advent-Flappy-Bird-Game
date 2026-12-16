@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dt4oy56os18rb"]
+
+[ext_resource type="Texture2D" uid="uid://jj0ut2adke4n" path="res://icicle advent.png" id="1_r1kwc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
+size = Vector2(2.9019027, 322.9202)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1kwc"]
+size = Vector2(11, 249.00626)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_og227"]
+size = Vector2(22, 136.50313)
+
+[node name="spike" type="Node2D" unique_id=327696368]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1449780100]
+texture_filter = 1
+texture = ExtResource("1_r1kwc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1333411183]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1603215664]
+position = Vector2(-8.523987, 5.547037)
+rotation = 0.04617623
+shape = SubResource("RectangleShape2D_2f8pd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=700485559]
+position = Vector2(6.9233527, 4.312088)
+rotation = -0.045378562
+shape = SubResource("RectangleShape2D_2f8pd")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1153315409]
+position = Vector2(-0.5, 38)
+shape = SubResource("RectangleShape2D_r1kwc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1508725638]
+position = Vector2(-1, 94.251564)
+shape = SubResource("RectangleShape2D_og227")

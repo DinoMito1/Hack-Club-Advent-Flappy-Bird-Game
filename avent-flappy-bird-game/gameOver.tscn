@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bdg7lgsigv2tg"]
+
+[ext_resource type="Texture2D" uid="uid://bp0alcvnocd24" path="res://BackgroundAdvent.png" id="1_ky4b6"]
+[ext_resource type="Script" uid="uid://cv8qjkmy3rhcd" path="res://game_over.gd" id="1_o7d51"]
+[ext_resource type="Texture2D" uid="uid://b46k34ps3t86l" path="res://CityScape Advent.png" id="2_knsyn"]
+[ext_resource type="Texture2D" uid="uid://5u3pem5pwct3" path="res://gameOverAdvent.png" id="3_knsyn"]
+[ext_resource type="Texture2D" uid="uid://pd43ug4u62x6" path="res://playAgainAdvent.png" id="5_gs6fm"]
+
+[node name="Node2D" type="Node2D" unique_id=758930283]
+script = ExtResource("1_o7d51")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=223463824]
+texture_filter = 1
+position = Vector2(287, 159)
+texture = ExtResource("1_ky4b6")
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D" unique_id=192554446]
+z_index = -1
+offset_left = -876.0
+offset_top = -435.0
+offset_right = 1117.0
+offset_bottom = 168.0
+color = Color(0.21568628, 0.2627451, 0.5529412, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Sprite2D" unique_id=821364268]
+z_index = -1
+offset_left = -863.0
+offset_top = 159.0
+offset_right = 1130.0
+offset_bottom = 745.0
+color = Color(0.11372549, 0.36862746, 0.27450982, 1)
+
+[node name="parralaxCity" type="Sprite2D" parent="Sprite2D" unique_id=103812415]
+texture_filter = 1
+position = Vector2(1, 137)
+texture = ExtResource("2_knsyn")
+
+[node name="GameOverAdvent" type="Sprite2D" parent="." unique_id=574355838]
+texture_filter = 1
+position = Vector2(252, 155)
+texture = ExtResource("3_knsyn")
+
+[node name="scoreLabel" type="RichTextLabel" parent="GameOverAdvent" unique_id=2046994816]
+offset_left = 21.0
+offset_top = -3.0
+offset_right = 195.0
+offset_bottom = 82.0
+theme_override_colors/default_color = Color(0.7722815, 0.9270969, 0.9999998, 1)
+theme_override_colors/font_outline_color = Color(0.4807707, 0.7652066, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 30
+text = " 9999"
+scroll_active = false
+
+[node name="bestScoreLabel" type="RichTextLabel" parent="GameOverAdvent" unique_id=286430075]
+offset_left = 16.0
+offset_top = 50.0
+offset_right = 190.0
+offset_bottom = 135.0
+theme_override_colors/default_color = Color(0.7722815, 0.9270969, 0.9999998, 1)
+theme_override_colors/font_outline_color = Color(0.4807707, 0.7652066, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/normal_font_size = 30
+text = " 9999"
+scroll_active = false
+
+[node name="Button" type="Button" parent="." unique_id=1328073034]
+texture_filter = 1
+offset_left = 379.0
+offset_top = 162.0
+offset_right = 543.0
+offset_bottom = 250.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+icon = ExtResource("5_gs6fm")
+flat = true
+icon_alignment = 1
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_button_mouse_exited"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

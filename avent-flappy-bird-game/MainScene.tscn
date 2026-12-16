@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dgkrkrpy8na0u"]
+
+[ext_resource type="Texture2D" uid="uid://bp0alcvnocd24" path="res://BackgroundAdvent.png" id="1_3mqji"]
+[ext_resource type="Script" uid="uid://6r8wyia77cvy" path="res://main_scene.gd" id="1_uxrcv"]
+[ext_resource type="Texture2D" uid="uid://b46k34ps3t86l" path="res://CityScape Advent.png" id="2_rpqi1"]
+[ext_resource type="PackedScene" uid="uid://bi6ranhptvfgy" path="res://Player.tscn" id="2_x4av3"]
+[ext_resource type="PackedScene" uid="uid://dt4oy56os18rb" path="res://pipes.tscn" id="5_rf2cd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
+size = Vector2(714, 14)
+
+[node name="Node2D" type="Node2D" unique_id=1840522115]
+script = ExtResource("1_uxrcv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=259236619]
+texture_filter = 1
+position = Vector2(287, 159)
+texture = ExtResource("1_3mqji")
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D" unique_id=1950297298]
+z_index = -1
+offset_left = -904.0
+offset_top = -433.0
+offset_right = 1089.0
+offset_bottom = 153.0
+color = Color(0.21568628, 0.2627451, 0.5529412, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Sprite2D" unique_id=548834363]
+z_index = -1
+offset_left = -863.0
+offset_top = 159.0
+offset_right = 1130.0
+offset_bottom = 745.0
+color = Color(0.11372549, 0.36862746, 0.27450982, 1)
+
+[node name="parralaxCity" type="Sprite2D" parent="." unique_id=1968529031]
+texture_filter = 1
+position = Vector2(-288, 297)
+texture = ExtResource("2_rpqi1")
+
+[node name="parralaxCity2" type="Sprite2D" parent="." unique_id=765750280]
+texture_filter = 1
+position = Vector2(288, 297)
+texture = ExtResource("2_rpqi1")
+
+[node name="parralaxCity3" type="Sprite2D" parent="." unique_id=719282784]
+texture_filter = 1
+position = Vector2(864, 297)
+texture = ExtResource("2_rpqi1")
+
+[node name="player" parent="." unique_id=188613408 instance=ExtResource("2_x4av3")]
+position = Vector2(125, 163)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=565351397]
+position = Vector2(297, -31)
+collision_layer = 3
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=428654800]
+position = Vector2(1, 348)
+shape = SubResource("RectangleShape2D_2f8pd")
+
+[node name="spike" parent="." unique_id=327696368 instance=ExtResource("5_rf2cd")]
+position = Vector2(634, 502)
+
+[node name="scoreLabel" type="RichTextLabel" parent="." unique_id=1844952252]
+offset_left = 10.0
+offset_top = 2.0
+offset_right = 416.0
+offset_bottom = 87.0
+theme_override_colors/default_color = Color(0.5686275, 0.8666667, 1, 1)
+theme_override_colors/font_outline_color = Color(3.85046e-06, 0.5916231, 0.92572814, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/normal_font_size = 52
+text = "9999"
+scroll_active = false
