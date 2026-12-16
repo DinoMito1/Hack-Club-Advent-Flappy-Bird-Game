@@ -5,9 +5,50 @@
 [ext_resource type="Texture2D" uid="uid://b46k34ps3t86l" path="res://CityScape Advent.png" id="2_rpqi1"]
 [ext_resource type="PackedScene" uid="uid://bi6ranhptvfgy" path="res://Player.tscn" id="2_x4av3"]
 [ext_resource type="PackedScene" uid="uid://dt4oy56os18rb" path="res://pipes.tscn" id="5_rf2cd"]
+[ext_resource type="PackedScene" uid="uid://bpbo1du3uexrq" path="res://present.tscn" id="6_a814b"]
+[ext_resource type="Texture2D" uid="uid://c53g21wpkv1y1" path="res://spaceormousecontroladvent.png" id="7_5crlr"]
+[ext_resource type="Texture2D" uid="uid://d7jydnfw14e4" path="res://spaceormousecontroladvent2.png" id="8_hbc2u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f8pd"]
 size = Vector2(714, 14)
+
+[sub_resource type="Animation" id="Animation_torvr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_5crlr")]
+}
+
+[sub_resource type="Animation" id="Animation_8xkvn"]
+resource_name = "idle text thingy"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_5crlr"), ExtResource("8_hbc2u"), ExtResource("7_5crlr")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p5x2j"]
+_data = {
+&"RESET": SubResource("Animation_torvr"),
+&"idle text thingy": SubResource("Animation_8xkvn")
+}
 
 [node name="Node2D" type="Node2D" unique_id=1840522115]
 script = ExtResource("1_uxrcv")
@@ -63,13 +104,24 @@ shape = SubResource("RectangleShape2D_2f8pd")
 position = Vector2(634, 502)
 
 [node name="scoreLabel" type="RichTextLabel" parent="." unique_id=1844952252]
-offset_left = 10.0
+offset_left = -4.0
 offset_top = 2.0
-offset_right = 416.0
+offset_right = 402.0
 offset_bottom = 87.0
 theme_override_colors/default_color = Color(0.5686275, 0.8666667, 1, 1)
 theme_override_colors/font_outline_color = Color(3.85046e-06, 0.5916231, 0.92572814, 1)
 theme_override_constants/outline_size = 16
 theme_override_font_sizes/normal_font_size = 52
-text = "9999"
+text = " 9999"
 scroll_active = false
+
+[node name="present" parent="scoreLabel" unique_id=2101432278 instance=ExtResource("6_a814b")]
+position = Vector2(725, 383)
+
+[node name="controlIndicator" type="Sprite2D" parent="." unique_id=1104161908]
+texture_filter = 1
+position = Vector2(205, 101)
+texture = ExtResource("7_5crlr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="controlIndicator" unique_id=1553213062]
+libraries/ = SubResource("AnimationLibrary_p5x2j")

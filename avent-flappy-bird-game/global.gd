@@ -1,8 +1,10 @@
 extends Node2D
 @onready var gameStarted : bool = false
+@onready var timeSincepresent : float = 1.5
+@onready var presentWait : float = 4
 @onready var timeSinceSpike : float = 0
-@onready var spikeWait : float = 3
-@onready var spikeSpeed : float = 2
+@onready var spikeWait : float = 4
+@onready var spikeSpeed : float = 1
 @onready var died : bool = false
 @onready var justStarted : bool = false #used for that little hop when you first start
 @onready var score : int = 0
@@ -15,4 +17,4 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	print(spikeSpeed)

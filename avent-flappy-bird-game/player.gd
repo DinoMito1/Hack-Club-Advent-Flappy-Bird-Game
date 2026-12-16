@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 			if position.y < -50:
 				position.y = -50
 				
-			if is_on_wall():
+			if is_on_wall() or is_on_ceiling():
 				Global.died = true
 				velocity.y = -270
 			if is_on_floor():
@@ -35,9 +35,6 @@ func _physics_process(delta: float) -> void:
 		if velocity.y > 450:
 			velocity.y = 450
 		
-			
-		
-			
 		if Global.died == true:
 			$Sprite2D.texture = load("res://flappyBirdHurtAdvent.png")
 			collision_mask = 2
